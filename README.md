@@ -9,8 +9,10 @@ Python client for the [ScrapingRabbit](https://scrapingrabbit.com) web data API:
 
 ## Install
 
+The package is not on PyPI yet, so install it straight from GitHub:
+
 ```bash
-pip install scrapingrabbit
+pip install "git+https://github.com/pushkarsingh32/scrapingrabbit-python.git"
 ```
 
 ## Use
