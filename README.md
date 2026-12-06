@@ -51,6 +51,10 @@ more = client.youtube_comment_extractor(url=video_url, next_page_token=page["pag
 
 `ScrapingRabbitError` has `.code` (for example `RATE_LIMITED`, `PAYMENT_REQUIRED`, `INVALID_PARAMETERS`), `.message`, `.status` and `.retry_after`. The full list is in the [docs](https://scrapingrabbit.com/docs).
 
+## Also available
+
+[Node.js client](https://github.com/scrapingrabbit/scrapingrabbit-node) · [MCP server](https://github.com/scrapingrabbit/scrapingrabbit-mcp) · [Agent skill](https://github.com/scrapingrabbit/scrapingrabbit-skills) · [Examples](https://github.com/scrapingrabbit/scrapingrabbit-examples)
+
 ## Develop
 
 ```bash
