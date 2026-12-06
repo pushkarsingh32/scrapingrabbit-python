@@ -29,6 +29,22 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'query',
               'required': True,
               'description': 'Start of a search. Type a word or phrase a shopper might start with.'}]},
+ {'name': 'amazon_offers',
+  'path': '/amazon/offers',
+  'summary': 'Amazon Offers API',
+  'description': "Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, "
+                 'sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit '
+                 'per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send '
+                 'asin or url. amazon.com only for now. Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'asin', 'required': False, 'description': "The product's 10-character ASIN, like 0735211299."},
+             {'name': 'url',
+              'required': False,
+              'description': 'An amazon.com product link with /dp/<ASIN> or /gp/product/<ASIN> in it.'},
+             {'name': 'domain',
+              'required': False,
+              'description': 'The Amazon site: com (amazon.com, the only one offers work on today). Defaults to com.'},
+             {'name': 'page', 'required': False, 'description': 'Page of offers, 1 to 10. Defaults to 1.'}]},
  {'name': 'amazon_product_search',
   'path': '/amazon/search',
   'summary': 'Amazon Product Search API',
@@ -59,6 +75,19 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'query',
               'required': True,
               'description': 'App name or topic. Type an app name or what the app does.'}]},
+ {'name': 'apple_product',
+  'path': '/apple/product',
+  'summary': 'App Store App API',
+  'description': "One App Store app's full record: title, developer, description, price, ratings, genres, version and "
+                 'release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time '
+                 'limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 1,
+  'params': [{'name': 'product_id',
+              'required': True,
+              'description': "An App Store link, or the number after 'id' in it."},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'}]},
  {'name': 'domain_age_checker',
   'path': '/seo/domain-age',
   'summary': 'Domain Age API',
@@ -553,6 +582,16 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'query',
               'required': True,
               'description': 'Start of a search. Type a word or phrase a shopper might start with.'}]},
+ {'name': 'walmart_product',
+  'path': '/walmart/product',
+  'summary': 'Walmart Product API',
+  'description': "A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC "
+                 'and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time '
+                 'limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': True,
+              'description': 'A walmart.com product link (/ip/...) or the numeric product id.'}]},
  {'name': 'walmart_product_search',
   'path': '/walmart/search',
   'summary': 'Walmart Product Search API',
@@ -564,6 +603,16 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'query',
               'required': True,
               'description': 'Product search. Type what you would search for on Walmart.'}]},
+ {'name': 'walmart_reviews',
+  'path': '/walmart/reviews',
+  'summary': 'Walmart Reviews API',
+  'description': 'Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and '
+                 'negative review, and a page of reviews. Costs 1 credit per successful call. Time limit: 30 seconds '
+                 '(504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': True,
+              'description': 'A walmart.com reviews link, like https://www.walmart.com/reviews/product/15840257186.'}]},
  {'name': 'website_traffic_checker',
   'path': '/seo/website-traffic',
   'summary': 'Website Traffic API',
@@ -608,6 +657,68 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'handle',
               'required': True,
               'description': 'Channel handle or link. Enter a handle like @mkbhd, or a youtube.com/@handle link.'}]},
+ {'name': 'youtube_channel_playlists',
+  'path': '/youtube/channel/playlists',
+  'summary': 'YouTube Channel Playlists API',
+  'description': "A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token "
+                 'for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after '
+                 'that, not charged). Send channel_id or continuation. Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'channel_id',
+              'required': False,
+              'description': "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link."},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation_token from the previous page's response."}]},
+ {'name': 'youtube_channel_posts',
+  'path': '/youtube/channel/posts',
+  'summary': 'YouTube Channel Posts API',
+  'description': "A channel's community posts: text, links, date, likes, comment count and the attached images, video "
+                 'or poll, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 '
+                 'seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page '
+                 'is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'channel_id',
+              'required': False,
+              'description': "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link."},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation_token from the previous page's response."}]},
+ {'name': 'youtube_channel_search',
+  'path': '/youtube/channel/search',
+  'summary': 'YouTube Channel Search API',
+  'description': 'Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a '
+                 'continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Send channel_id and query, or continuation. With '
+                 'continuation, the other params are ignored: the token carries them. Each page is one call, charged '
+                 'separately.',
+  'credits': 1,
+  'params': [{'name': 'channel_id',
+              'required': False,
+              'description': "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link."},
+             {'name': 'query',
+              'required': False,
+              'description': "Words to find in the channel's videos, 2 to 200 characters. Needed with channel_id."},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation_token from the previous page's response."}]},
+ {'name': 'youtube_channel_videos',
+  'path': '/youtube/channel/videos',
+  'summary': 'YouTube Channel Videos API',
+  'description': "Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, "
+                 'title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per '
+                 'successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send '
+                 'channel_id or continuation. With continuation, the other params are ignored: the token carries them. '
+                 'Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'channel_id',
+              'required': False,
+              'description': "The channel's @handle or UC... id, or a youtube.com/@handle or /channel/ link."},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation_token from the previous page's response."},
+             {'name': 'tab', 'required': False, 'description': 'videos, shorts or streams (Live). Defaults to videos.'},
+             {'name': 'sort', 'required': False, 'description': 'latest, popular or oldest. Defaults to latest.'}]},
  {'name': 'youtube_channel_viewer',
   'path': '/youtube/channel',
   'summary': 'YouTube Channel API',
@@ -636,6 +747,104 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
               'required': False,
               'description': 'Get the next page of comments. Pass the pagination.next_page_token from the previous '
                              'answer, unchanged. Each page is one call.'}]},
+ {'name': 'youtube_comment_replies',
+  'path': '/youtube/comments/replies',
+  'summary': 'YouTube Comment Replies API',
+  'description': "The replies to one YouTube comment: text, date, likes and the replier's channel, plus a "
+                 'next_page_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'token',
+              'required': True,
+              'description': "A comment's replies_next_page_token from /youtube/comments, or the next_page_token from "
+                             'a previous page here.'}]},
+ {'name': 'youtube_frames',
+  'path': '/youtube/frames',
+  'summary': 'YouTube Video Frames API',
+  'description': "Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, "
+                 'to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds.',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': True,
+              'description': 'A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.'}]},
+ {'name': 'youtube_hashtag',
+  'path': '/youtube/hashtag',
+  'summary': 'YouTube Hashtag API',
+  'description': "Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a "
+                 'continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other '
+                 'params are ignored: the token carries them. Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'tag',
+              'required': False,
+              'description': 'A hashtag of 1 to 100 letters, digits or underscores, with or without #.'},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation from the previous page's response."},
+             {'name': 'type', 'required': False, 'description': 'videos or shorts. Defaults to videos.'}]},
+ {'name': 'youtube_post',
+  'path': '/youtube/post',
+  'summary': 'YouTube Community Post API',
+  'description': 'One YouTube community post: text, links, date, exact like and comment counts, attached images, video '
+                 'or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Send url or id.',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': False,
+              'description': "A youtube.com/post/<id> link, or a channel's community link with ?lb=<id>."},
+             {'name': 'id',
+              'required': False,
+              'description': 'The post id, like UgkxJp81dF9CtGKfI1syjQ0osOPpLPfJWaoC.'}]},
+ {'name': 'youtube_search',
+  'path': '/youtube/search',
+  'summary': 'YouTube Search API',
+  'description': 'YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, '
+                 'description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. '
+                 'Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. '
+                 'With continuation, limit still applies; the token carries the rest. Each page is one call, charged '
+                 'separately.',
+  'credits': 1,
+  'params': [{'name': 'query', 'required': False, 'description': 'Search words, 2 to 200 characters.'},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation_token from the previous page's response."},
+             {'name': 'type', 'required': False, 'description': 'video or channel. Defaults to video.'},
+             {'name': 'limit', 'required': False, 'description': 'Results to return, 1 to 50. Defaults to 20.'},
+             {'name': 'sp',
+              'required': False,
+              'description': 'A YouTube search filter, the sp= value of a YouTube results link, like CAI%3D (newest '
+                             'first).'},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'youtube_search_suggestions',
+  'path': '/youtube/search/suggestions',
+  'summary': 'YouTube Search Suggestions API',
+  'description': 'The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 1 '
+                 'credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 1,
+  'params': [{'name': 'query', 'required': True, 'description': 'Search words, up to 200 characters.'},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'youtube_shorts_trending',
+  'path': '/youtube/shorts/trending',
+  'summary': 'YouTube Trending Shorts API',
+  'description': "The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and "
+                 'category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds '
+                 '(504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'limit', 'required': False, 'description': 'Shorts to return, 1 to 24. Defaults to 24.'},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation from the previous page's response."}]},
  {'name': 'youtube_tag_extractor',
   'path': '/youtube/video',
   'summary': 'YouTube Tags API',
@@ -660,7 +869,37 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'url',
               'required': True,
               'description': 'YouTube video link. Works with watch, youtu.be, Shorts and embed links, or a bare video '
-                             'ID.'}]}]
+                             'ID.'}]},
+ {'name': 'youtube_transcript_languages',
+  'path': '/youtube/transcript/languages',
+  'summary': 'YouTube Transcript Languages API',
+  'description': 'The caption languages a YouTube video has, including auto-generated ones, to pick a language for the '
+                 'transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': True,
+              'description': 'A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.'}]},
+ {'name': 'youtube_video_dislikes',
+  'path': '/youtube/video/dislikes',
+  'summary': 'YouTube Dislikes API',
+  'description': 'Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube '
+                 'Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after '
+                 'that, not charged). YouTube no longer publishes dislikes: the numbers are estimates.',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': True,
+              'description': 'A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.'}]},
+ {'name': 'youtube_video_sponsors',
+  'path': '/youtube/video/sponsors',
+  'summary': 'YouTube Video Sponsors API',
+  'description': 'Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the '
+                 'products tagged in it, its merch shelf and its description links. Costs 1 credit per successful '
+                 'call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 1,
+  'params': [{'name': 'url',
+              'required': True,
+              'description': 'A YouTube video link (watch, youtu.be, Shorts or embed) or its 11-character id.'}]}]
 
 
 class SyncMethods:
@@ -678,6 +917,10 @@ class SyncMethods:
         """See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time."""
         return self._get("/amazon/autocomplete", {"query": query})
 
+    def amazon_offers(self, asin: Optional[str] = None, url: Optional[str] = None, domain: Optional[str] = None, page: Optional[str] = None) -> Any:
+        """Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send asin or url. amazon.com only for now. Each page is one call, charged separately."""
+        return self._get("/amazon/offers", {"asin": asin, "url": url, "domain": domain, "page": page})
+
     def amazon_product_search(self, query: str) -> Any:
         """Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price."""
         return self._get("/amazon/search", {"query": query})
@@ -689,6 +932,10 @@ class SyncMethods:
     def app_store_search(self, query: str) -> Any:
         """Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time."""
         return self._get("/apple/search", {"query": query})
+
+    def apple_product(self, product_id: str, country: Optional[str] = None) -> Any:
+        """One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/apple/product", {"product_id": product_id, "country": country})
 
     def domain_age_checker(self, domain: str) -> Any:
         """See when a domain was registered and how old it is. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result."""
@@ -814,9 +1061,17 @@ class SyncMethods:
         """See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ over time."""
         return self._get("/walmart/autocomplete", {"query": query})
 
+    def walmart_product(self, url: str) -> Any:
+        """A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/walmart/product", {"url": url})
+
     def walmart_product_search(self, query: str) -> Any:
         """Search Walmart and compare products by price and rating. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again."""
         return self._get("/walmart/search", {"query": query})
+
+    def walmart_reviews(self, url: str) -> Any:
+        """Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/walmart/reviews", {"url": url})
 
     def website_traffic_checker(self, domain: str) -> Any:
         """Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data."""
@@ -834,6 +1089,22 @@ class SyncMethods:
         """Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way."""
         return self._get("/youtube/resolve", {"handle": handle})
 
+    def youtube_channel_playlists(self, channel_id: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately."""
+        return self._get("/youtube/channel/playlists", {"channel_id": channel_id, "continuation": continuation})
+
+    def youtube_channel_posts(self, channel_id: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """A channel's community posts: text, links, date, likes, comment count and the attached images, video or poll, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately."""
+        return self._get("/youtube/channel/posts", {"channel_id": channel_id, "continuation": continuation})
+
+    def youtube_channel_search(self, channel_id: Optional[str] = None, query: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id and query, or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
+        return self._get("/youtube/channel/search", {"channel_id": channel_id, "query": query, "continuation": continuation})
+
+    def youtube_channel_videos(self, channel_id: Optional[str] = None, continuation: Optional[str] = None, tab: Optional[str] = None, sort: Optional[str] = None) -> Any:
+        """Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
+        return self._get("/youtube/channel/videos", {"channel_id": channel_id, "continuation": continuation, "tab": tab, "sort": sort})
+
     def youtube_channel_viewer(self, channel_id: str) -> Any:
         """See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact."""
         return self._get("/youtube/channel", {"channel_id": channel_id})
@@ -842,6 +1113,34 @@ class SyncMethods:
         """Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing."""
         return self._get("/youtube/comments", {"url": url, "next_page_token": next_page_token})
 
+    def youtube_comment_replies(self, token: str) -> Any:
+        """The replies to one YouTube comment: text, date, likes and the replier's channel, plus a next_page_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return self._get("/youtube/comments/replies", {"token": token})
+
+    def youtube_frames(self, url: str) -> Any:
+        """Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds."""
+        return self._get("/youtube/frames", {"url": url})
+
+    def youtube_hashtag(self, tag: Optional[str] = None, continuation: Optional[str] = None, type: Optional[str] = None) -> Any:
+        """Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
+        return self._get("/youtube/hashtag", {"tag": tag, "continuation": continuation, "type": type})
+
+    def youtube_post(self, url: Optional[str] = None, id: Optional[str] = None) -> Any:
+        """One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id."""
+        return self._get("/youtube/post", {"url": url, "id": id})
+
+    def youtube_search(self, query: Optional[str] = None, continuation: Optional[str] = None, type: Optional[str] = None, limit: Optional[str] = None, sp: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately."""
+        return self._get("/youtube/search", {"query": query, "continuation": continuation, "type": type, "limit": limit, "sp": sp, "country": country, "language": language})
+
+    def youtube_search_suggestions(self, query: str, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/youtube/search/suggestions", {"query": query, "country": country, "language": language})
+
+    def youtube_shorts_trending(self, limit: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return self._get("/youtube/shorts/trending", {"limit": limit, "continuation": continuation})
+
     def youtube_tag_extractor(self, url: str) -> Any:
         """See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more."""
         return self._get("/youtube/video", {"url": url})
@@ -849,6 +1148,18 @@ class SyncMethods:
     def youtube_transcript(self, url: str) -> Any:
         """Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms."""
         return self._get("/youtube/transcript", {"url": url})
+
+    def youtube_transcript_languages(self, url: str) -> Any:
+        """The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/youtube/transcript/languages", {"url": url})
+
+    def youtube_video_dislikes(self, url: str) -> Any:
+        """Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates."""
+        return self._get("/youtube/video/dislikes", {"url": url})
+
+    def youtube_video_sponsors(self, url: str) -> Any:
+        """Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/youtube/video/sponsors", {"url": url})
 
 
 class AsyncMethods:
@@ -866,6 +1177,10 @@ class AsyncMethods:
         """See the searches Amazon suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ by country and change over time."""
         return await self._get("/amazon/autocomplete", {"query": query})
 
+    async def amazon_offers(self, asin: Optional[str] = None, url: Optional[str] = None, domain: Optional[str] = None, page: Optional[str] = None) -> Any:
+        """Every seller's offer for an Amazon product, 10 per page: price, condition, delivery, ships from, sold by and whether Amazon fulfils it, plus the featured offer and the total count. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send asin or url. amazon.com only for now. Each page is one call, charged separately."""
+        return await self._get("/amazon/offers", {"asin": asin, "url": url, "domain": domain, "page": page})
+
     async def amazon_product_search(self, query: str) -> Any:
         """Search Amazon and compare products by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search, from Amazon.com. Prices and stock change often, and some listings show no price."""
         return await self._get("/amazon/search", {"query": query})
@@ -877,6 +1192,10 @@ class AsyncMethods:
     async def app_store_search(self, query: str) -> Any:
         """Search the App Store and compare apps by rating and price. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Results are from the US App Store. The order is the store's own and changes over time."""
         return await self._get("/apple/search", {"query": query})
+
+    async def apple_product(self, product_id: str, country: Optional[str] = None) -> Any:
+        """One App Store app's full record: title, developer, description, price, ratings, genres, version and release notes, size, languages, age rating and screenshots. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/apple/product", {"product_id": product_id, "country": country})
 
     async def domain_age_checker(self, domain: str) -> Any:
         """See when a domain was registered and how old it is. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). The date is when the domain was first registered, not when the website launched. Some registries do not publish creation dates, so a few domains return no result."""
@@ -1002,9 +1321,17 @@ class AsyncMethods:
         """See the searches Walmart suggests as shoppers type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions show what is popular, not how many searches happen. Results can differ over time."""
         return await self._get("/walmart/autocomplete", {"query": query})
 
+    async def walmart_product(self, url: str) -> Any:
+        """A Walmart product's details: title, brand, price, stock, images, rating, review count, seller, UPC and description, plus its rating breakdown and top reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/walmart/product", {"url": url})
+
     async def walmart_product_search(self, query: str) -> Any:
         """Search Walmart and compare products by price and rating. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). One page of results per search. Prices and stock change often, and some listings show a price range or no price. Walmart sometimes blocks a lookup. If you see an error, try again."""
         return await self._get("/walmart/search", {"query": query})
+
+    async def walmart_reviews(self, url: str) -> Any:
+        """Reviews of a Walmart product: overall rating, review count, rating breakdown, the top positive and negative review, and a page of reviews. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/walmart/reviews", {"url": url})
 
     async def website_traffic_checker(self, domain: str) -> Any:
         """Estimate a site's organic search traffic and ranking keywords. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). These are estimates built from the keywords a site ranks for. They are not the site's own analytics. Brand-new sites and very small sites often show no data."""
@@ -1022,6 +1349,22 @@ class AsyncMethods:
         """Turn a YouTube @handle into the channel ID. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Needs a channel handle (starting with @) or a link that contains one. Channels that have no handle cannot be looked up this way."""
         return await self._get("/youtube/resolve", {"handle": handle})
 
+    async def youtube_channel_playlists(self, channel_id: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """A channel's playlists: id, title, link, type, video count and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately."""
+        return await self._get("/youtube/channel/playlists", {"channel_id": channel_id, "continuation": continuation})
+
+    async def youtube_channel_posts(self, channel_id: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """A channel's community posts: text, links, date, likes, comment count and the attached images, video or poll, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. Each page is one call, charged separately."""
+        return await self._get("/youtube/channel/posts", {"channel_id": channel_id, "continuation": continuation})
+
+    async def youtube_channel_search(self, channel_id: Optional[str] = None, query: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """Videos on one channel matching a search: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id and query, or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
+        return await self._get("/youtube/channel/search", {"channel_id": channel_id, "query": query, "continuation": continuation})
+
+    async def youtube_channel_videos(self, channel_id: Optional[str] = None, continuation: Optional[str] = None, tab: Optional[str] = None, sort: Optional[str] = None) -> Any:
+        """Every upload on a channel's Videos, Shorts or Live tab, newest, most popular or oldest first: id, title, views, date, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send channel_id or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
+        return await self._get("/youtube/channel/videos", {"channel_id": channel_id, "continuation": continuation, "tab": tab, "sort": sort})
+
     async def youtube_channel_viewer(self, channel_id: str) -> Any:
         """See a channel's subscribers, views, video count and links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Only public information is returned. Hidden subscriber counts show as unavailable. YouTube rounds large counts, so figures are close but not exact."""
         return await self._get("/youtube/channel", {"channel_id": channel_id})
@@ -1030,6 +1373,34 @@ class AsyncMethods:
         """Read the top comments of any YouTube video with likes and replies. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This page shows the first page of top comments, not every comment on the video. Videos with comments turned off return nothing."""
         return await self._get("/youtube/comments", {"url": url, "next_page_token": next_page_token})
 
+    async def youtube_comment_replies(self, token: str) -> Any:
+        """The replies to one YouTube comment: text, date, likes and the replier's channel, plus a next_page_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return await self._get("/youtube/comments/replies", {"token": token})
+
+    async def youtube_frames(self, url: str) -> Any:
+        """Links to a video's sampled frames (YouTube's storyboard sheets) with each frame's position and time, to read what is on screen. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Frames are small (about 160x90), one every few seconds."""
+        return await self._get("/youtube/frames", {"url": url})
+
+    async def youtube_hashtag(self, tag: Optional[str] = None, continuation: Optional[str] = None, type: Optional[str] = None) -> Any:
+        """Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
+        return await self._get("/youtube/hashtag", {"tag": tag, "continuation": continuation, "type": type})
+
+    async def youtube_post(self, url: Optional[str] = None, id: Optional[str] = None) -> Any:
+        """One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id."""
+        return await self._get("/youtube/post", {"url": url, "id": id})
+
+    async def youtube_search(self, query: Optional[str] = None, continuation: Optional[str] = None, type: Optional[str] = None, limit: Optional[str] = None, sp: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """YouTube videos or channels matching a search: title, link, video id, channel, date, views, length, description and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send query or continuation. With continuation, limit still applies; the token carries the rest. Each page is one call, charged separately."""
+        return await self._get("/youtube/search", {"query": query, "continuation": continuation, "type": type, "limit": limit, "sp": sp, "country": country, "language": language})
+
+    async def youtube_search_suggestions(self, query: str, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """The searches YouTube suggests as someone types: up to 10 suggestions for the words given. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/youtube/search/suggestions", {"query": query, "country": country, "language": language})
+
+    async def youtube_shorts_trending(self, limit: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """The Shorts YouTube's logged-out feed shows now: id, title, channel, views, likes, date, length and category, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return await self._get("/youtube/shorts/trending", {"limit": limit, "continuation": continuation})
+
     async def youtube_tag_extractor(self, url: str) -> Any:
         """See the tags and keywords any YouTube video uses. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Tags are only shown when the creator added them. Many videos have none. Tags are a small signal for YouTube search. Title, description and viewer behavior matter far more."""
         return await self._get("/youtube/video", {"url": url})
@@ -1037,3 +1408,15 @@ class AsyncMethods:
     async def youtube_transcript(self, url: str) -> Any:
         """Convert any YouTube video to a transcript with timestamps. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). A transcript exists only when the video has captions, written by the creator or generated by YouTube. Private videos and videos with captions turned off return no transcript. Auto-generated captions can contain mistakes, especially with names and technical terms."""
         return await self._get("/youtube/transcript", {"url": url})
+
+    async def youtube_transcript_languages(self, url: str) -> Any:
+        """The caption languages a YouTube video has, including auto-generated ones, to pick a language for the transcript endpoint. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/youtube/transcript/languages", {"url": url})
+
+    async def youtube_video_dislikes(self, url: str) -> Any:
+        """Estimated likes and dislikes of a YouTube video, with rating and view count, from Return YouTube Dislike. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). YouTube no longer publishes dislikes: the numbers are estimates."""
+        return await self._get("/youtube/video/dislikes", {"url": url})
+
+    async def youtube_video_sponsors(self, url: str) -> Any:
+        """Whether a YouTube video is marked as paid promotion, the sponsors its description suggests, the products tagged in it, its merch shelf and its description links. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/youtube/video/sponsors", {"url": url})
