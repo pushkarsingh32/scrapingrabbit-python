@@ -91,6 +91,33 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
                  'exists. Catch-all domains accept every address, so a valid result there is not a guarantee.',
   'credits': 1,
   'params': [{'name': 'email', 'required': True, 'description': 'Email address. Enter one email address.'}]},
+ {'name': 'google_ads_ads',
+  'path': '/google/ads-transparency/ads',
+  'summary': 'Google Ads Transparency Ads API',
+  'description': 'Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, '
+                 'creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 '
+                 'seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is '
+                 'one call, charged separately.',
+  'credits': 5,
+  'params': [{'name': 'advertiser_id',
+              'required': False,
+              'description': 'The advertiser id, like AR16735076323512287233 (from the advertisers endpoint).'},
+             {'name': 'domain', 'required': False, 'description': 'A domain name, like nike.com.'},
+             {'name': 'region',
+              'required': False,
+              'description': 'Two-letter country code to show ads shown there, for example us.'},
+             {'name': 'format', 'required': False, 'description': 'text, image or video.'},
+             {'name': 'page_token',
+              'required': False,
+              'description': "The next_page_token from the previous page's response."}]},
+ {'name': 'google_ads_advertisers',
+  'path': '/google/ads-transparency/advertisers',
+  'summary': 'Google Ads Transparency Advertisers API',
+  'description': 'Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, '
+                 'country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 5,
+  'params': [{'name': 'query', 'required': True, 'description': 'Search words, up to 100 characters.'}]},
  {'name': 'google_autocomplete',
   'path': '/google/autocomplete',
   'summary': 'Google Autocomplete API',
@@ -103,6 +130,100 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
               'required': True,
               'description': 'Start of a search. Type a word or phrase. Add a trailing space to see what usually comes '
                              'next.'}]},
+ {'name': 'google_finance',
+  'path': '/google/finance',
+  'summary': 'Google Finance API',
+  'description': 'A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile '
+                 'and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time '
+                 'limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 5,
+  'params': [{'name': 'ticker',
+              'required': True,
+              'description': 'The ticker with its exchange, like AAPL:NASDAQ, an index like .DJI:INDEXDJX, or a pair '
+                             'like BTC-USD.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_flights',
+  'path': '/google/flights',
+  'summary': 'Google Flights API',
+  'description': 'Flights between two airports on a date: the best and other options with price, airlines, times, '
+                 'duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total.',
+  'credits': 5,
+  'params': [{'name': 'departure_id',
+              'required': True,
+              'description': 'Three-letter airport code to fly from, for example JFK.'},
+             {'name': 'arrival_id',
+              'required': True,
+              'description': 'Three-letter airport code to fly to, for example LAX.'},
+             {'name': 'outbound_date',
+              'required': True,
+              'description': 'Departure date, YYYY-MM-DD, from today to a year ahead.'},
+             {'name': 'return_date',
+              'required': False,
+              'description': 'Return date for a round trip, YYYY-MM-DD, on or after outbound_date. Leave out for one '
+                             'way.'},
+             {'name': 'adults', 'required': False, 'description': 'Adults, 1 to 9. Defaults to 1.'},
+             {'name': 'children', 'required': False, 'description': 'Children, 0 to 8. Defaults to 0.'},
+             {'name': 'infants_in_seat',
+              'required': False,
+              'description': 'Infants with their own seat, 0 to 8. Defaults to 0.'},
+             {'name': 'infants_on_lap',
+              'required': False,
+              'description': 'Infants on a lap, 0 to 8, at most one per adult. Defaults to 0.'},
+             {'name': 'travel_class',
+              'required': False,
+              'description': 'economy, premium_economy, business or first. Defaults to economy.'},
+             {'name': 'stops',
+              'required': False,
+              'description': 'any, nonstop, 1 (up to one stop) or 2 (up to two). Defaults to any.'},
+             {'name': 'currency',
+              'required': False,
+              'description': 'Three-letter currency code, for example USD. Defaults to USD.'},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_hotels',
+  'path': '/google/hotels',
+  'summary': 'Google Hotels API',
+  'description': 'Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and '
+                 'location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 '
+                 'seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.',
+  'credits': 5,
+  'params': [{'name': 'query', 'required': True, 'description': 'Search words, up to 150 characters.'},
+             {'name': 'check_in_date',
+              'required': True,
+              'description': 'Check-in date, YYYY-MM-DD, from today to a year ahead.'},
+             {'name': 'check_out_date',
+              'required': True,
+              'description': 'Check-out date, YYYY-MM-DD, 1 to 30 nights after check_in_date.'},
+             {'name': 'adults', 'required': False, 'description': 'Adults, 1 to 6. Defaults to 2.'},
+             {'name': 'children_ages',
+              'required': False,
+              'description': "Up to 6 children's ages from 0 to 17, comma separated, like 5,9."},
+             {'name': 'currency',
+              'required': False,
+              'description': 'Three-letter currency code, for example USD. Defaults to USD.'},
+             {'name': 'sort',
+              'required': False,
+              'description': 'relevance, lowest_price, highest_rating or most_reviewed. Defaults to relevance.'},
+             {'name': 'min_rating', 'required': False, 'description': 'Lowest guest rating: 3.5, 4 or 4.5.'},
+             {'name': 'hotel_class',
+              'required': False,
+              'description': 'Star classes from 2 to 5, comma separated, like 4,5.'},
+             {'name': 'next_page_token',
+              'required': False,
+              'description': "The next_page_token from the previous page's response."},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
  {'name': 'google_maps_business_search',
   'path': '/google/maps',
   'summary': 'Google Maps Search API',
@@ -114,6 +235,75 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'query',
               'required': True,
               'description': 'What and where. Type a business type and a place, like a search on Google Maps.'}]},
+ {'name': 'google_maps_photos',
+  'path': '/google/maps/photos',
+  'summary': 'Google Maps Photos API',
+  'description': 'Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token '
+                 'for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after '
+                 'that, not charged). Send data_id or url. Each page is one call, charged separately.',
+  'credits': 5,
+  'params': [{'name': 'data_id',
+              'required': False,
+              'description': "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps "
+                             'result).'},
+             {'name': 'url',
+              'required': False,
+              'description': "A Google Maps place link that contains the place's data id (0x...:0x...)."},
+             {'name': 'next_page_token',
+              'required': False,
+              'description': "The next_page_token from the previous page's response."},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_maps_place',
+  'path': '/google/maps/place',
+  'summary': 'Google Maps Place API',
+  'description': 'One Google Maps place: name, data_id and place_id, rating and review count, category, address, '
+                 'coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per '
+                 'successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of '
+                 "query (the place's name; the first Maps match is used), data_id or url.",
+  'credits': 5,
+  'params': [{'name': 'query', 'required': False, 'description': 'Search words, up to 200 characters.'},
+             {'name': 'data_id',
+              'required': False,
+              'description': "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps "
+                             'result).'},
+             {'name': 'url',
+              'required': False,
+              'description': "A Google Maps place link that contains the place's data id (0x...:0x...)."},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_maps_reviews',
+  'path': '/google/maps/reviews',
+  'summary': 'Google Maps Reviews API',
+  'description': "Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a "
+                 'next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged '
+                 'separately.',
+  'credits': 5,
+  'params': [{'name': 'data_id',
+              'required': False,
+              'description': "The place's data_id, like 0x89c259a61c75684f:0x79d31adb123348d2 (from a Google Maps "
+                             'result).'},
+             {'name': 'url',
+              'required': False,
+              'description': "A Google Maps place link that contains the place's data id (0x...:0x...)."},
+             {'name': 'sort',
+              'required': False,
+              'description': 'relevant, newest, highest or lowest. Defaults to relevant.'},
+             {'name': 'next_page_token',
+              'required': False,
+              'description': "The next_page_token from the previous page's response."},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
  {'name': 'google_news_search',
   'path': '/google/news',
   'summary': 'Google News API',
@@ -125,6 +315,139 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
   'params': [{'name': 'query',
               'required': True,
               'description': 'Topic or company. Type a topic, a company or a person.'}]},
+ {'name': 'google_patent_details',
+  'path': '/google/patents/details',
+  'summary': 'Google Patent Details API',
+  'description': 'One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, '
+                 'citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds '
+                 '(504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 5,
+  'params': [{'name': 'patent_id',
+              'required': True,
+              'description': 'The patent number, like US10000000B2 (a patent/US10000000B2/en id from a search works '
+                             'too).'},
+             {'name': 'language', 'required': False, 'description': 'Two-letter language code. Defaults to en.'}]},
+ {'name': 'google_patents',
+  'path': '/google/patents',
+  'summary': 'Google Patents Search API',
+  'description': 'Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the '
+                 'total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after '
+                 'that, not charged). Each page is one call, charged separately.',
+  'credits': 5,
+  'params': [{'name': 'query',
+              'required': True,
+              'description': 'Search words, up to 500 characters. Separate several terms with ;.'},
+             {'name': 'page', 'required': False, 'description': 'Page, 0 to 100. Defaults to 0.'},
+             {'name': 'num', 'required': False, 'description': 'Results per page, 1 to 100. Defaults to 10.'},
+             {'name': 'sort', 'required': False, 'description': 'new or old. Leave out for relevance.'},
+             {'name': 'before',
+              'required': False,
+              'description': 'Only before this date, like priority:20200101 (or filing: or publication:).'},
+             {'name': 'after',
+              'required': False,
+              'description': 'Only after this date, like priority:20200101 (or filing: or publication:).'},
+             {'name': 'inventor',
+              'required': False,
+              'description': 'Inventor name, up to 200 characters, without & or #.'},
+             {'name': 'assignee',
+              'required': False,
+              'description': 'Assignee name, up to 200 characters, without & or #.'},
+             {'name': 'country',
+              'required': False,
+              'description': 'Patent offices as comma-separated 2-letter codes, like US,WO.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Patent languages as comma-separated names, like ENGLISH,GERMAN.'},
+             {'name': 'status', 'required': False, 'description': 'GRANT or APPLICATION.'},
+             {'name': 'type', 'required': False, 'description': 'PATENT or DESIGN.'},
+             {'name': 'litigation', 'required': False, 'description': 'YES or NO.'},
+             {'name': 'clustered',
+              'required': False,
+              'description': 'true to group results by classification. Defaults to false.'},
+             {'name': 'dups', 'required': False, 'description': 'language to group results by family language.'},
+             {'name': 'scholar',
+              'required': False,
+              'description': 'true to include Google Scholar results. Defaults to false.'}]},
+ {'name': 'google_play_app',
+  'path': '/google/play/app',
+  'summary': 'Google Play App API',
+  'description': "A Google Play app's details: title, developer, description, rating, reviews, installs, price, "
+                 'version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds '
+                 '(504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 5,
+  'params': [{'name': 'app_id',
+              'required': True,
+              'description': "The app's package name, like com.whatsapp, or its Google Play link."},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_play_reviews',
+  'path': '/google/play/reviews',
+  'summary': 'Google Play Reviews API',
+  'description': "Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus "
+                 'a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately.',
+  'credits': 5,
+  'params': [{'name': 'app_id',
+              'required': True,
+              'description': "The app's package name, like com.whatsapp, or its Google Play link."},
+             {'name': 'sort', 'required': False, 'description': 'newest, rating or helpfulness. Defaults to newest.'},
+             {'name': 'num', 'required': False, 'description': 'Reviews per page, 1 to 150. Defaults to 40.'},
+             {'name': 'rating', 'required': False, 'description': 'Only reviews with this star rating, 1 to 5.'},
+             {'name': 'page_token',
+              'required': False,
+              'description': "The next_page_token from the previous page's response."},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_play_search',
+  'path': '/google/play/search',
+  'summary': 'Google Play Search API',
+  'description': 'Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 '
+                 'credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 5,
+  'params': [{'name': 'query', 'required': True, 'description': 'Search words, up to 200 characters.'},
+             {'name': 'num', 'required': False, 'description': 'Apps to return, 1 to 50. Defaults to 20.'},
+             {'name': 'price', 'required': False, 'description': 'all, free or paid. Defaults to all.'},
+             {'name': 'country',
+              'required': False,
+              'description': 'Two-letter country code, for example us. Defaults to us.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_scholar_author',
+  'path': '/google/scholar/author',
+  'summary': 'Google Scholar Author API',
+  'description': 'A Google Scholar author profile: name, affiliation, interests, the citation table (citations, '
+                 'h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. '
+                 'Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, '
+                 'charged separately.',
+  'credits': 5,
+  'params': [{'name': 'author_id',
+              'required': True,
+              'description': "The author's Scholar id, like JicYPdAAAAAJ (the user= value in a profile link)."},
+             {'name': 'results', 'required': False, 'description': 'Articles per page, 1 to 100. Defaults to 20.'},
+             {'name': 'page', 'required': False, 'description': 'Page of articles, 0 to 50. Defaults to 0.'},
+             {'name': 'sort', 'required': False, 'description': 'title or pubdate. Leave out for most cited first.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
+ {'name': 'google_trends_autocomplete',
+  'path': '/google/trends/autocomplete',
+  'summary': 'Google Trends Autocomplete API',
+  'description': 'The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 '
+                 'credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). ',
+  'credits': 5,
+  'params': [{'name': 'query', 'required': True, 'description': 'Search words, up to 100 characters.'},
+             {'name': 'language',
+              'required': False,
+              'description': 'Language code like en or en-US. Defaults to en.'}]},
  {'name': 'google_trends_explorer',
   'path': '/google/trends',
   'summary': 'Google Trends API',
@@ -379,17 +702,77 @@ class SyncMethods:
         """Check the format, mail servers and type of any email address. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee."""
         return self._get("/email/verify", {"email": email})
 
+    def google_ads_ads(self, advertiser_id: Optional[str] = None, domain: Optional[str] = None, region: Optional[str] = None, format: Optional[str] = None, page_token: Optional[str] = None) -> Any:
+        """Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately."""
+        return self._get("/google/ads-transparency/ads", {"advertiser_id": advertiser_id, "domain": domain, "region": region, "format": format, "page_token": page_token})
+
+    def google_ads_advertisers(self, query: str) -> Any:
+        """Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/google/ads-transparency/advertisers", {"query": query})
+
     def google_autocomplete(self, query: str) -> Any:
         """See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time."""
         return self._get("/google/autocomplete", {"query": query})
+
+    def google_finance(self, ticker: str, language: Optional[str] = None) -> Any:
+        """A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/google/finance", {"ticker": ticker, "language": language})
+
+    def google_flights(self, departure_id: str, arrival_id: str, outbound_date: str, return_date: Optional[str] = None, adults: Optional[str] = None, children: Optional[str] = None, infants_in_seat: Optional[str] = None, infants_on_lap: Optional[str] = None, travel_class: Optional[str] = None, stops: Optional[str] = None, currency: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total."""
+        return self._get("/google/flights", {"departure_id": departure_id, "arrival_id": arrival_id, "outbound_date": outbound_date, "return_date": return_date, "adults": adults, "children": children, "infants_in_seat": infants_in_seat, "infants_on_lap": infants_on_lap, "travel_class": travel_class, "stops": stops, "currency": currency, "country": country, "language": language})
+
+    def google_hotels(self, query: str, check_in_date: str, check_out_date: str, adults: Optional[str] = None, children_ages: Optional[str] = None, currency: Optional[str] = None, sort: Optional[str] = None, min_rating: Optional[str] = None, hotel_class: Optional[str] = None, next_page_token: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return self._get("/google/hotels", {"query": query, "check_in_date": check_in_date, "check_out_date": check_out_date, "adults": adults, "children_ages": children_ages, "currency": currency, "sort": sort, "min_rating": min_rating, "hotel_class": hotel_class, "next_page_token": next_page_token, "country": country, "language": language})
 
     def google_maps_business_search(self, query: str) -> Any:
         """Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them."""
         return self._get("/google/maps", {"query": query})
 
+    def google_maps_photos(self, data_id: Optional[str] = None, url: Optional[str] = None, next_page_token: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately."""
+        return self._get("/google/maps/photos", {"data_id": data_id, "url": url, "next_page_token": next_page_token, "language": language})
+
+    def google_maps_place(self, query: Optional[str] = None, data_id: Optional[str] = None, url: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place's name; the first Maps match is used), data_id or url."""
+        return self._get("/google/maps/place", {"query": query, "data_id": data_id, "url": url, "country": country, "language": language})
+
+    def google_maps_reviews(self, data_id: Optional[str] = None, url: Optional[str] = None, sort: Optional[str] = None, next_page_token: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately."""
+        return self._get("/google/maps/reviews", {"data_id": data_id, "url": url, "sort": sort, "next_page_token": next_page_token, "country": country, "language": language})
+
     def google_news_search(self, query: str) -> Any:
         """Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next."""
         return self._get("/google/news", {"query": query})
+
+    def google_patent_details(self, patent_id: str, language: Optional[str] = None) -> Any:
+        """One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/google/patents/details", {"patent_id": patent_id, "language": language})
+
+    def google_patents(self, query: str, page: Optional[str] = None, num: Optional[str] = None, sort: Optional[str] = None, before: Optional[str] = None, after: Optional[str] = None, inventor: Optional[str] = None, assignee: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None, status: Optional[str] = None, type: Optional[str] = None, litigation: Optional[str] = None, clustered: Optional[str] = None, dups: Optional[str] = None, scholar: Optional[str] = None) -> Any:
+        """Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return self._get("/google/patents", {"query": query, "page": page, "num": num, "sort": sort, "before": before, "after": after, "inventor": inventor, "assignee": assignee, "country": country, "language": language, "status": status, "type": type, "litigation": litigation, "clustered": clustered, "dups": dups, "scholar": scholar})
+
+    def google_play_app(self, app_id: str, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/google/play/app", {"app_id": app_id, "country": country, "language": language})
+
+    def google_play_reviews(self, app_id: str, sort: Optional[str] = None, num: Optional[str] = None, rating: Optional[str] = None, page_token: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return self._get("/google/play/reviews", {"app_id": app_id, "sort": sort, "num": num, "rating": rating, "page_token": page_token, "country": country, "language": language})
+
+    def google_play_search(self, query: str, num: Optional[str] = None, price: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/google/play/search", {"query": query, "num": num, "price": price, "country": country, "language": language})
+
+    def google_scholar_author(self, author_id: str, results: Optional[str] = None, page: Optional[str] = None, sort: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return self._get("/google/scholar/author", {"author_id": author_id, "results": results, "page": page, "sort": sort, "language": language})
+
+    def google_trends_autocomplete(self, query: str, language: Optional[str] = None) -> Any:
+        """The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return self._get("/google/trends/autocomplete", {"query": query, "language": language})
 
     def google_trends_explorer(self, query: str) -> Any:
         """See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart."""
@@ -507,17 +890,77 @@ class AsyncMethods:
         """Check the format, mail servers and type of any email address. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). This checks the format and the domain's mail setup. It does not connect to the mailbox, so it cannot prove a specific inbox exists. Catch-all domains accept every address, so a valid result there is not a guarantee."""
         return await self._get("/email/verify", {"email": email})
 
+    async def google_ads_ads(self, advertiser_id: Optional[str] = None, domain: Optional[str] = None, region: Optional[str] = None, format: Optional[str] = None, page_token: Optional[str] = None) -> Any:
+        """Ads from the Google Ads Transparency Center for an advertiser or a domain, 40 per page: advertiser, creative id, format, first and last shown. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send advertiser_id or domain. Each page is one call, charged separately."""
+        return await self._get("/google/ads-transparency/ads", {"advertiser_id": advertiser_id, "domain": domain, "region": region, "format": format, "page_token": page_token})
+
+    async def google_ads_advertisers(self, query: str) -> Any:
+        """Advertisers in the Google Ads Transparency Center whose name matches a search: advertiser id, name, country and ad count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/google/ads-transparency/advertisers", {"query": query})
+
     async def google_autocomplete(self, query: str) -> Any:
         """See the searches Google suggests as people type. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Suggestions are not search volumes. They show what is popular, not how many searches happen. Results can differ by country, language and time."""
         return await self._get("/google/autocomplete", {"query": query})
+
+    async def google_finance(self, ticker: str, language: Optional[str] = None) -> Any:
+        """A Google Finance quote: price, change, previous close, after-hours price, key stats, company profile and price history, for stocks, indexes and currency pairs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/google/finance", {"ticker": ticker, "language": language})
+
+    async def google_flights(self, departure_id: str, arrival_id: str, outbound_date: str, return_date: Optional[str] = None, adults: Optional[str] = None, children: Optional[str] = None, infants_in_seat: Optional[str] = None, infants_on_lap: Optional[str] = None, travel_class: Optional[str] = None, stops: Optional[str] = None, currency: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Flights between two airports on a date: the best and other options with price, airlines, times, duration, stops and legs. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). At most 9 travellers in total."""
+        return await self._get("/google/flights", {"departure_id": departure_id, "arrival_id": arrival_id, "outbound_date": outbound_date, "return_date": return_date, "adults": adults, "children": children, "infants_in_seat": infants_in_seat, "infants_on_lap": infants_on_lap, "travel_class": travel_class, "stops": stops, "currency": currency, "country": country, "language": language})
+
+    async def google_hotels(self, query: str, check_in_date: str, check_out_date: str, adults: Optional[str] = None, children_ages: Optional[str] = None, currency: Optional[str] = None, sort: Optional[str] = None, min_rating: Optional[str] = None, hotel_class: Optional[str] = None, next_page_token: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Hotels for a place and dates: name, price per night and total, rating, reviews, class, amenities and location, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return await self._get("/google/hotels", {"query": query, "check_in_date": check_in_date, "check_out_date": check_out_date, "adults": adults, "children_ages": children_ages, "currency": currency, "sort": sort, "min_rating": min_rating, "hotel_class": hotel_class, "next_page_token": next_page_token, "country": country, "language": language})
 
     async def google_maps_business_search(self, query: str) -> Any:
         """Find local businesses with their ratings, phone numbers and websites. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each search returns one page of results, around 20 businesses. Phone numbers and websites appear only where the business published them."""
         return await self._get("/google/maps", {"query": query})
 
+    async def google_maps_photos(self, data_id: Optional[str] = None, url: Optional[str] = None, next_page_token: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Photos of a Google Maps place, 10 per page, with the full-size image link, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately."""
+        return await self._get("/google/maps/photos", {"data_id": data_id, "url": url, "next_page_token": next_page_token, "language": language})
+
+    async def google_maps_place(self, query: Optional[str] = None, data_id: Optional[str] = None, url: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """One Google Maps place: name, data_id and place_id, rating and review count, category, address, coordinates, phone, website, opening hours, description and attributes. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send one of query (the place's name; the first Maps match is used), data_id or url."""
+        return await self._get("/google/maps/place", {"query": query, "data_id": data_id, "url": url, "country": country, "language": language})
+
+    async def google_maps_reviews(self, data_id: Optional[str] = None, url: Optional[str] = None, sort: Optional[str] = None, next_page_token: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Reviews of a Google Maps place: rating, text, date, the reviewer and the owner's reply, plus a next_page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send data_id or url. Each page is one call, charged separately."""
+        return await self._get("/google/maps/reviews", {"data_id": data_id, "url": url, "sort": sort, "next_page_token": next_page_token, "country": country, "language": language})
+
     async def google_news_search(self, query: str) -> Any:
         """Get the latest headlines on any topic from Google News. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Headlines come from Google News and link to the publisher's own page. Results change often, so the list can differ from one hour to the next."""
         return await self._get("/google/news", {"query": query})
+
+    async def google_patent_details(self, patent_id: str, language: Optional[str] = None) -> Any:
+        """One patent in full: title, abstract, claims, description, inventors, assignees, dates, PDF link, citations and the patents that cite it. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/google/patents/details", {"patent_id": patent_id, "language": language})
+
+    async def google_patents(self, query: str, page: Optional[str] = None, num: Optional[str] = None, sort: Optional[str] = None, before: Optional[str] = None, after: Optional[str] = None, inventor: Optional[str] = None, assignee: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None, status: Optional[str] = None, type: Optional[str] = None, litigation: Optional[str] = None, clustered: Optional[str] = None, dups: Optional[str] = None, scholar: Optional[str] = None) -> Any:
+        """Patents matching a search: patent id and link, title, snippet, dates, inventor, assignee and the total count. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return await self._get("/google/patents", {"query": query, "page": page, "num": num, "sort": sort, "before": before, "after": after, "inventor": inventor, "assignee": assignee, "country": country, "language": language, "status": status, "type": type, "litigation": litigation, "clustered": clustered, "dups": dups, "scholar": scholar})
+
+    async def google_play_app(self, app_id: str, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """A Google Play app's details: title, developer, description, rating, reviews, installs, price, version, updated date and screenshots. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/google/play/app", {"app_id": app_id, "country": country, "language": language})
+
+    async def google_play_reviews(self, app_id: str, sort: Optional[str] = None, num: Optional[str] = None, rating: Optional[str] = None, page_token: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Reviews of a Google Play app: rating, text, date, likes, app version and the developer's reply, plus a page_token for more. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return await self._get("/google/play/reviews", {"app_id": app_id, "sort": sort, "num": num, "rating": rating, "page_token": page_token, "country": country, "language": language})
+
+    async def google_play_search(self, query: str, num: Optional[str] = None, price: Optional[str] = None, country: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """Google Play apps matching a search: app id, title, developer, icon, rating and price. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/google/play/search", {"query": query, "num": num, "price": price, "country": country, "language": language})
+
+    async def google_scholar_author(self, author_id: str, results: Optional[str] = None, page: Optional[str] = None, sort: Optional[str] = None, language: Optional[str] = None) -> Any:
+        """A Google Scholar author profile: name, affiliation, interests, the citation table (citations, h-index, i10-index) and their articles with citation counts. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Each page is one call, charged separately."""
+        return await self._get("/google/scholar/author", {"author_id": author_id, "results": results, "page": page, "sort": sort, "language": language})
+
+    async def google_trends_autocomplete(self, query: str, language: Optional[str] = None) -> Any:
+        """The topics Google Trends suggests for a search: each with its topic id, title and type. Costs 5 credits per successful call. Time limit: 70 seconds (504 UPSTREAM_TIMEOUT after that, not charged). """
+        return await self._get("/google/trends/autocomplete", {"query": query, "language": language})
 
     async def google_trends_explorer(self, query: str) -> Any:
         """See how interest in a search term moved over the past year. Costs 5 credits per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Values are relative on a 0 to 100 scale, where 100 is the term's own peak. They are not search counts. Very rare terms may have too little data to chart."""
