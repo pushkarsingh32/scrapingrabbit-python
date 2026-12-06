@@ -93,6 +93,26 @@ class ClientTests(unittest.TestCase):
             ScrapingRabbit(base_url=self.url)
         self.assertEqual(caught.exception.code, "MISSING_API_KEY")
 
+    def test_endpoints_metadata_matches_the_client_methods(self):
+        import inspect
+
+        from scrapingrabbit import ENDPOINTS
+
+        self.assertGreater(len(ENDPOINTS), 0)
+        client = ScrapingRabbit("sr_live_testkey", base_url=self.url)
+        for endpoint in ENDPOINTS:
+            method = getattr(client, endpoint["name"])
+            signature = inspect.signature(method).parameters
+            self.assertEqual(list(signature), [p["name"] for p in endpoint["params"] if p["required"]] + [p["name"] for p in endpoint["params"] if not p["required"]])
+            for param in endpoint["params"]:
+                self.assertEqual(signature[param["name"]].default is inspect.Parameter.empty, param["required"], param["name"])
+
+    def test_version_comes_from_the_package_metadata(self):
+        import scrapingrabbit
+        from importlib.metadata import version
+
+        self.assertEqual(scrapingrabbit.__version__, version("scrapingrabbit"))
+
     def test_default_timeout_outlasts_the_slowest_gateway_route(self):
         # Slow routes may take up to 70 s at the gateway; a shorter client timeout would hide the API's own answer.
         for client in (ScrapingRabbit("sr_live_testkey", base_url=self.url), AsyncScrapingRabbit("sr_live_testkey", base_url=self.url)):
