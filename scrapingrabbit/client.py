@@ -11,6 +11,8 @@ from ._methods import AsyncMethods, SyncMethods
 
 DEFAULT_BASE_URL = "https://api.scrapingrabbit.com/v1"
 _MAX_WAIT_SECONDS = 30.0
+# Longer than the API's slowest route class (70 s at the gateway), so the API's own answer arrives first.
+DEFAULT_TIMEOUT_SECONDS = 90.0
 
 
 class ScrapingRabbitError(Exception):
@@ -65,7 +67,7 @@ def _wait_for(error: ScrapingRabbitError, attempt: int) -> Optional[float]:
 class ScrapingRabbit(SyncMethods):
     """Blocking client. `ScrapingRabbit(api_key).youtube_transcript(url=...)` returns the answer's `data`."""
 
-    def __init__(self, api_key: Optional[str] = None, base_url: str = DEFAULT_BASE_URL, timeout: float = 60.0, max_retries: int = 2):
+    def __init__(self, api_key: Optional[str] = None, base_url: str = DEFAULT_BASE_URL, timeout: float = DEFAULT_TIMEOUT_SECONDS, max_retries: int = 2):
         self._max_retries = max_retries
         self._http = httpx.Client(base_url=base_url.rstrip("/"), timeout=timeout, headers={"x-api-key": _resolve_key(api_key)})
 
@@ -98,7 +100,7 @@ class ScrapingRabbit(SyncMethods):
 class AsyncScrapingRabbit(AsyncMethods):
     """Awaitable client with the same methods: `await client.youtube_transcript(url=...)`."""
 
-    def __init__(self, api_key: Optional[str] = None, base_url: str = DEFAULT_BASE_URL, timeout: float = 60.0, max_retries: int = 2):
+    def __init__(self, api_key: Optional[str] = None, base_url: str = DEFAULT_BASE_URL, timeout: float = DEFAULT_TIMEOUT_SECONDS, max_retries: int = 2):
         self._max_retries = max_retries
         self._http = httpx.AsyncClient(base_url=base_url.rstrip("/"), timeout=timeout, headers={"x-api-key": _resolve_key(api_key)})
 

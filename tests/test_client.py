@@ -93,6 +93,11 @@ class ClientTests(unittest.TestCase):
             ScrapingRabbit(base_url=self.url)
         self.assertEqual(caught.exception.code, "MISSING_API_KEY")
 
+    def test_default_timeout_outlasts_the_slowest_gateway_route(self):
+        # Slow routes may take up to 70 s at the gateway; a shorter client timeout would hide the API's own answer.
+        for client in (ScrapingRabbit("sr_live_testkey", base_url=self.url), AsyncScrapingRabbit("sr_live_testkey", base_url=self.url)):
+            self.assertGreater(client._http.timeout.read, 70)
+
     def test_network_failure_is_a_scrapingrabbit_error(self):
         client = ScrapingRabbit("sr_live_testkey", base_url="http://127.0.0.1:1/v1", max_retries=0)
         with self.assertRaises(ScrapingRabbitError) as caught:
