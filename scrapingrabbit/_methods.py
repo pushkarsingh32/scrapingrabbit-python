@@ -783,6 +783,21 @@ ENDPOINTS: List[Dict[str, Any]] = [{'name': 'account_credits',
               'required': False,
               'description': "The continuation from the previous page's response."},
              {'name': 'type', 'required': False, 'description': 'videos or shorts. Defaults to videos.'}]},
+ {'name': 'youtube_playlist',
+  'path': '/youtube/playlist',
+  'summary': 'YouTube Playlist API',
+  'description': 'The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a '
+                 'continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 '
+                 'UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does '
+                 'not exist or is private returns 404 and is not charged. Each page is one call, charged separately.',
+  'credits': 1,
+  'params': [{'name': 'playlist_id',
+              'required': False,
+              'description': 'A playlist id like PLFgquLnL59alCl_2TQvOiD5Vgm1hCaGSI, or a youtube.com link with list= '
+                             'in it.'},
+             {'name': 'continuation',
+              'required': False,
+              'description': "The continuation_token from the previous page's response."}]},
  {'name': 'youtube_post',
   'path': '/youtube/post',
   'summary': 'YouTube Community Post API',
@@ -1125,6 +1140,10 @@ class SyncMethods:
         """Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
         return self._get("/youtube/hashtag", {"tag": tag, "continuation": continuation, "type": type})
 
+    def youtube_playlist(self, playlist_id: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately."""
+        return self._get("/youtube/playlist", {"playlist_id": playlist_id, "continuation": continuation})
+
     def youtube_post(self, url: Optional[str] = None, id: Optional[str] = None) -> Any:
         """One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id."""
         return self._get("/youtube/post", {"url": url, "id": id})
@@ -1384,6 +1403,10 @@ class AsyncMethods:
     async def youtube_hashtag(self, tag: Optional[str] = None, continuation: Optional[str] = None, type: Optional[str] = None) -> Any:
         """Videos or Shorts under a YouTube hashtag, with the hashtag's video and channel counts, plus a continuation for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send tag or continuation. With continuation, the other params are ignored: the token carries them. Each page is one call, charged separately."""
         return await self._get("/youtube/hashtag", {"tag": tag, "continuation": continuation, "type": type})
+
+    async def youtube_playlist(self, playlist_id: Optional[str] = None, continuation: Optional[str] = None) -> Any:
+        """The videos in a YouTube playlist: position, id, title, channel, views, length and thumbnail, plus a continuation_token for more. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send playlist_id or continuation. A playlist that does not exist or is private returns 404 and is not charged. Each page is one call, charged separately."""
+        return await self._get("/youtube/playlist", {"playlist_id": playlist_id, "continuation": continuation})
 
     async def youtube_post(self, url: Optional[str] = None, id: Optional[str] = None) -> Any:
         """One YouTube community post: text, links, date, exact like and comment counts, attached images, video or poll, and its author. Costs 1 credit per successful call. Time limit: 30 seconds (504 UPSTREAM_TIMEOUT after that, not charged). Send url or id."""
