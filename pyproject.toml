@@ -20,8 +20,8 @@ classifiers = [
 [project.urls]
 Homepage = "https://scrapingrabbit.com"
 Documentation = "https://scrapingrabbit.com/docs"
-Repository = "https://github.com/pushkarsingh32/scrapingrabbit-python"
-Issues = "https://github.com/pushkarsingh32/scrapingrabbit-python/issues"
+Repository = "https://github.com/scrapingrabbit/scrapingrabbit-python"
+Issues = "https://github.com/scrapingrabbit/scrapingrabbit-python/issues"
 
 [tool.hatch.build.targets.wheel]
 packages = ["scrapingrabbit"]

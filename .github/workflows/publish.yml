@@ -2,7 +2,7 @@ name: Publish to PyPI
 
 # Push a version tag (for example v0.1.0 after bumping `version` in pyproject.toml) and this publishes that commit.
 # No PyPI token is stored: PyPI trusts this workflow through "trusted publishing" (OIDC), set once on pypi.org
-# (repo pushkarsingh32/scrapingrabbit-python, workflow publish.yml, environment pypi).
+# (repo scrapingrabbit/scrapingrabbit-python, workflow publish.yml, environment pypi).
 on:
   push:
     tags: ["v*"]
