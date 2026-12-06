@@ -53,7 +53,7 @@ more = client.youtube_comment_extractor(url=video_url, next_page_token=page["pag
 
 ## Also available
 
-[Node.js client](https://github.com/scrapingrabbit/scrapingrabbit-node) · [MCP server](https://github.com/scrapingrabbit/scrapingrabbit-mcp) · [Agent skill](https://github.com/scrapingrabbit/scrapingrabbit-skills) · [Examples](https://github.com/scrapingrabbit/scrapingrabbit-examples)
+[Node.js client](https://github.com/scrapingrabbit/scrapingrabbit-node) · [MCP server](https://github.com/scrapingrabbit/scrapingrabbit-mcp) · [Agent skill](https://github.com/scrapingrabbit/scrapingrabbit-skills) · [Examples](https://github.com/scrapingrabbit/scrapingrabbit-examples) · [LangChain](https://github.com/scrapingrabbit/langchain-scrapingrabbit) · [LlamaIndex](https://github.com/scrapingrabbit/llama-index-tools-scrapingrabbit) · [CrewAI](https://github.com/scrapingrabbit/crewai-scrapingrabbit) · [n8n and LangChain.js](https://github.com/scrapingrabbit/scrapingrabbit-integrations)
 
 ## Develop
 
